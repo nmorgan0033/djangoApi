@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: django-api
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "gunicorn Api.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: Api.settings
+      - key: CLOUDINARY_CLOUD_NAME
+        value: dlbg2ng1a
+      - key: CLOUDINARY_API_KEY
+        value: 233722939681349
+      - key: CLOUDINARY_API_SECRET
+        value: BComj7lk1GD6uXDaLVKBurGIWEc
